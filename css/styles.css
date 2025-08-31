@@ -1,0 +1,176 @@
+body {
+	overscroll-behavior-y: contain;
+	overscroll-behavior-x: contain;
+	font-size: max(2.4vmin, 1.1rem);
+	overflow-wrap: break-word;
+}
+button {
+	font-size: max(2.2vmin, 1rem);
+	padding: 0.5rem;
+	margin: 0.2rem;
+}
+input[type=text] {
+	font-size: max(2.2vmin, 1rem);
+	padding: 0.2rem;
+	margin: 0.2rem;
+}
+input[type=text]#loadFen {
+	width: max(60vmin, 25rem);
+}
+input[type=text]#endFen {
+	width: max(18vmin, 7.5rem);
+}
+input[type=checkbox] {
+	font-size: max(2.2vmin, 1rem);
+	margin: 1rem;
+	transform: scale(1.5);
+}
+
+.center-div {
+	max-width:min(100vw,100vh);
+	height: 0 auto;
+	margin: 0 auto;
+}
+.board {
+	max-width:min(80vw,80vh);
+	height: 0 auto;
+	margin: 0 auto;
+}
+.infos {
+	margin-left: min(6vw,6vh);;
+}
+.group {
+	white-space: nowrap;
+}
+
+/* deprecated */
+.highlight-white {
+	box-shadow: inset 0 0 8px 4px #ffffff;
+}
+/* deprecated */
+.highlight-black {
+	box-shadow: inset 0 0 8px 4px #404040;
+}
+
+.square-motion-ws {
+	background : #c0c0c0;
+}
+.square-motion-bs {
+	background : #808080;
+}
+
+.square-fighter-ws {
+	background : #a8d8a8;
+}
+.square-fighter-bs {
+	background : #68a868;
+}
+
+.square-assailant-ws {
+	background : #f0c0c0;
+}
+.square-assailant-bs {
+	background : #c08080;
+}
+
+.square-protector-ws {
+	background : #a8d8a8;
+}
+.square-protector-bs {
+	background : #68a868;
+}
+
+.square-opponent-protector-ws {
+	background : #f0c0c0;
+}
+.square-opponent-protector-bs {
+	background : #c08080;
+}
+
+.highlight-mover-white-ws {
+	outline: 2px solid #f0f0f0;
+	outline-offset: -4px;
+}
+.highlight-mover-white-bs {
+	outline: 2px solid #e0e0e0;
+	outline-offset: -4px;
+}
+.highlight-mover-black-ws {
+	outline: 2px solid #282828;
+	outline-offset: -4px;
+}
+.highlight-mover-black-bs {
+	outline: 2px solid #080808;
+	outline-offset: -4px;
+}
+
+.highlight-attack-ws {
+	box-shadow: inset 0 0 10px 5px #20a020;
+}
+
+.highlight-attack-bs {
+	box-shadow: inset 0 0 10px 5px #008000;
+}
+
+.highlight-attack-guard-ws {
+	box-shadow: inset 0 0 10px 5px #f0f070;
+}
+
+.highlight-attack-guard-bs {
+	box-shadow: inset 0 0 10px 5px #d0d050;
+}
+
+.highlight-guard-attack-ws {
+	box-shadow: inset 0 0 10px 5px #f0f070;
+}
+
+.highlight-guard-attack-bs {
+	box-shadow: inset 0 0 10px 5px #d0d050;
+}
+
+.highlight-threat-ws {
+	box-shadow: inset 0 0 10px 5px #e05858;
+}
+
+.highlight-threat-bs {
+	box-shadow: inset 0 0 10px 5px #c03838;
+}
+
+.highlight-threat-guard-ws {
+	box-shadow: inset 0 0 10px 5px #f0f070;
+}
+
+.highlight-threat-guard-bs {
+	box-shadow: inset 0 0 10px 5px #d0d050;
+}
+
+.highlight-guard-threat-ws {
+	box-shadow: inset 0 0 10px 5px #f0f070;
+}
+
+.highlight-guard-threat-bs {
+	box-shadow: inset 0 0 10px 5px #d0d050;
+}
+
+.highlight-guard-ws {
+	box-shadow: inset 0 0 10px 5px #20a020;
+}
+
+.highlight-guard-bs {
+	box-shadow: inset 0 0 10px 5px #008000;
+}
+
+.highlight-opponent-guard-ws {
+	box-shadow: inset 0 0 10px 5px #e05858;
+}
+
+.highlight-opponent-guard-bs {
+	box-shadow: inset 0 0 10px 5px #c03838;
+}
+
+.highlight-check-ws {
+	box-shadow: inset 0 0 15px 10px #d04848;
+}
+.highlight-check-bs {
+	box-shadow: inset 0 0 15px 10px #b02828;
+}

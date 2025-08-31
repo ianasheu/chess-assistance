@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Chess Assistance</title>
+	<link rel="stylesheet" href="./css/chessboard.css">
+	<link rel="stylesheet" href="./css/styles.css">
+	<script src="./js/jquery.min.js"></script>
+	<script src="./js/chessboard.js"></script>
+	<script src="./js/chess.js"></script>
+</head>
+
+<body>
+	<div class="center-div">
+		<div id="boardDiv" class="board"></div>
+		<div class="infos">
+			<br />
+			<div>
+				<div><span id="warning" style="color:red"><br></span></div>
+				<div><span id="status"></span></div>
+			</div>
+			<br />
+			<div>
+				<span id="play" hidden>
+					<button id="flipBoardBtn">Flip board</button>
+					<button id="flipPiecesdBtn">Flip pieces</button>
+					<!-- <button id="randomPlayBtn">Random</button> -->
+					<button id="stockfishPlayBtn">Stockfish</button>
+					<button id="undoPlayBtn">Undo</button>
+					<button id="autoPlayBtn">Auto</button>
+					<button id="stopPlayBtn" hidden>Stop</button>
+					<button id="restartBtn">Restart</button>
+					<button id="editBtn">Edit</button>
+				</span>
+				<span id="edit" hidden>
+					<button id="clearBtn">Clear</button>
+					<button id="initBtn">Init</button>
+					<button id="startPlayBtn">Start play</button>
+					<label for="loadFen"><b>Add end FEN : </b></label><input id="endFen" type="text" value="w KQkq - 0 1">
+				</span>
+			</div>
+			<br />
+			<div>
+				<div><span id="pgn"></span></div>	
+			</div>
+			<br />
+			<div>
+				<div><b>Show FEN : </b><span id="showFen"></span></div>
+				<div><label for="loadFen"><b>Load FEN : </b></label><input id="loadFen" type="text"><button id="loadFenBtn">Load</button></div>
+			</div>
+			<div id="assistance">
+				<br />
+				<div id="whiteAssistance" hidden>
+					<b>White assistance : </b><br />
+					<span class="group"><input type="checkbox" id="motionsW"/><label for="motionsW">motions</label></span>
+					<span class="group"><input type="checkbox" id="moversW" disabled/><label for="moversW">movers</label></span>
+					<span class="group"><input type="checkbox" id="opponentMotionsW"/><label for="opponentMotionsW">opponent motions</label></span>
+					<span class="group"><input type="checkbox" id="opponentMoversW" disabled/><label for="opponentMoversW">opponent movers</label></span>
+					<br />
+					<span class="group"><input type="checkbox" id="threatsW"/><label for="threatsW">threats</label></span>
+					<span class="group"><input type="checkbox" id="assailantsW"disabled/><label for="assailantsW">assailants</label></span>
+					<span class="group"><input type="checkbox" id="attacksW"/><label for="attacksW">attacks</label></span>
+					<span class="group"><input type="checkbox" id="fightersW"disabled /><label for="fightersW">fighters</label></span>
+					<br />
+					<span class="group"><input type="checkbox" id="guardsW"/><label for="guardsW">guards</label></span>
+					<span class="group"><input type="checkbox" id="protectorsW"disabled/><label for="protectorsW">protectors</label></span>
+					<span class="group"><input type="checkbox" id="opponentGuardsW"/><label for="opponentGuardsW">opponent guards</label></span>
+					<span class="group"><input type="checkbox" id="opponentProtectorsW" disabled/><label for="opponentProtectorsW">opponent protectors</label></span>
+					<br />
+					<span class="group"><input type="checkbox" id="aimersW"/><label for="aimersW">aimers count</label></span>
+					<span class="group"><input type="checkbox" id="opponentAimersW"/><label for="opponentAimersW">opponent aimers count</label></span>
+					<br />
+					<button id="fullAssistanceWBtn">Full</button>
+					<button id="defensiveStudyWBtn">Defensive</button>
+					<button id="offensiveStudyWBtn">Offensive</button>
+					<button id="clearAssistanceWBtn">Clear</button>
+				</div>
+				<div id="blackAssistance" hidden>
+					<b>Black assistance : </b><br />
+					<span class="group"><input type="checkbox" id="motionsB"/><label for="motionsB">motions</label></span>
+					<span class="group"><input type="checkbox" id="moversB" disabled/><label for="moversB">movers</label></span>
+					<span class="group"><input type="checkbox" id="opponentMotionsB"/><label for="opponentMotionsB">opponent motions</label></span>
+					<span class="group"><input type="checkbox" id="opponentMoversB" disabled/><label for="opponentMoversB">opponent movers</label></span>
+					<br />
+					<span class="group"><input type="checkbox" id="threatsB"/><label for="threatsB">threats</label></span>
+					<span class="group"><input type="checkbox" id="assailantsB"disabled/><label for="assailantsB">assailants</label></span>
+					<span class="group"><input type="checkbox" id="attacksB"/><label for="attacksB">attacks</label></span>
+					<span class="group"><input type="checkbox" id="fightersB"disabled /><label for="fightersB">fighters</label></span>
+					<br />
+					<span class="group"><input type="checkbox" id="guardsB"/><label for="guardsB">guards</label></span>
+					<span class="group"><input type="checkbox" id="protectorsB"disabled/><label for="protectorsB">protectors</label></span>
+					<span class="group"><input type="checkbox" id="opponentGuardsB"/><label for="opponentGuardsB">opponent guards</label></span>
+					<span class="group"><input type="checkbox" id="opponentProtectorsB" disabled/><label for="opponentProtectorsB">opponent protectors</label></span>
+					<br />
+					<span class="group"><input type="checkbox" id="aimersB"/><label for="aimersB">aimers count</label></span>
+					<span class="group"><input type="checkbox" id="opponentAimersB"/><label for="opponentAimersB">opponent aimers count</label></span>
+					<br />
+					<button id="fullAssistanceBBtn">Full</button>
+					<button id="defensiveStudyBBtn">Defensive</button>
+					<button id="offensiveStudyBBtn">Offensive</button>
+					<button id="clearAssistanceBBtn">Clear</button>
+				</div>
+			</div>
+		</div>
+		<script src="./js/assistance.js"></script>
+		<script src="./js/play.js"></script>
+	</div>
+</body>
+</html>
