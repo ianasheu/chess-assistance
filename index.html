@@ -30,12 +30,12 @@
 					<button id="autoPlayBtn">Auto</button>
 					<button id="stopPlayBtn" hidden>Stop</button>
 					<button id="restartBtn">Restart</button>
-					<button id="editBtn">Edit</button>
+					<button id="editBtn">Edit Game</button>
 				</span>
 				<span id="edit" hidden>
 					<button id="clearBtn">Clear</button>
 					<button id="initBtn">Init</button>
-					<button id="startPlayBtn">Start play</button>
+					<button id="startPlayBtn">Play Game</button>
 					<label for="loadFen"><b>Add end FEN : </b></label><input id="endFen" type="text" value="w KQkq - 0 1">
 				</span>
 			</div>
@@ -52,6 +52,12 @@
 				<br />
 				<div id="whiteAssistance" hidden>
 					<b>White assistance : </b><br />
+					<br />
+					<button id="clearAssistanceWBtn">Clear</button>
+					<button id="defensiveStudyWBtn">Defensive</button>
+					<button id="offensiveStudyWBtn">Offensive</button>
+					<button id="fullAssistanceWBtn">Full</button>
+					<br />
 					<span class="group"><input type="checkbox" id="motionsW"/><label for="motionsW">motions</label></span>
 					<span class="group"><input type="checkbox" id="moversW" disabled/><label for="moversW">movers</label></span>
 					<span class="group"><input type="checkbox" id="opponentMotionsW"/><label for="opponentMotionsW">opponent motions</label></span>
@@ -69,14 +75,15 @@
 					<br />
 					<span class="group"><input type="checkbox" id="aimersW"/><label for="aimersW">aimers count</label></span>
 					<span class="group"><input type="checkbox" id="opponentAimersW"/><label for="opponentAimersW">opponent aimers count</label></span>
-					<br />
-					<button id="fullAssistanceWBtn">Full</button>
-					<button id="defensiveStudyWBtn">Defensive</button>
-					<button id="offensiveStudyWBtn">Offensive</button>
-					<button id="clearAssistanceWBtn">Clear</button>
 				</div>
 				<div id="blackAssistance" hidden>
 					<b>Black assistance : </b><br />
+					<br />
+					<button id="clearAssistanceBBtn">Clear</button>
+					<button id="defensiveStudyBBtn">Defensive</button>
+					<button id="offensiveStudyBBtn">Offensive</button>
+					<button id="fullAssistanceBBtn">Full</button>
+					<br />
 					<span class="group"><input type="checkbox" id="motionsB"/><label for="motionsB">motions</label></span>
 					<span class="group"><input type="checkbox" id="moversB" disabled/><label for="moversB">movers</label></span>
 					<span class="group"><input type="checkbox" id="opponentMotionsB"/><label for="opponentMotionsB">opponent motions</label></span>
@@ -94,11 +101,6 @@
 					<br />
 					<span class="group"><input type="checkbox" id="aimersB"/><label for="aimersB">aimers count</label></span>
 					<span class="group"><input type="checkbox" id="opponentAimersB"/><label for="opponentAimersB">opponent aimers count</label></span>
-					<br />
-					<button id="fullAssistanceBBtn">Full</button>
-					<button id="defensiveStudyBBtn">Defensive</button>
-					<button id="offensiveStudyBBtn">Offensive</button>
-					<button id="clearAssistanceBBtn">Clear</button>
 				</div>
 			</div>
 		</div>

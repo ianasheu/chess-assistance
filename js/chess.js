@@ -1067,7 +1067,7 @@ var Chess = function (fen) {
 		} else {
 			ep_square = EMPTY
 		}
-		ep_square = EMPTY /* !!! reset en passant square fen because of stockfish API fen validation !!! */
+		// ep_square = EMPTY /* !!! reset en passant square fen if use chess-api because of fen validation !!! */
 
 		/* reset the 50 move counter if a pawn is moved or a piece is captured */
 		if (move.piece === PAWN) {

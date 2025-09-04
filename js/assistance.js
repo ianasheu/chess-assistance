@@ -832,3 +832,287 @@ $('#fullAssistanceBBtn').on('click', function () {
 
 	drawHighlights()
 })
+
+$('#defensiveStudyWBtn').on('click', function () {
+
+	moversW = false
+	$('#moversW').prop('checked', false)
+	motionsW = false
+	$('#motionsW').prop('checked', false)
+	opponentMoversW = false
+	$('#opponentMoversW').prop('checked', false)
+	opponentMotionsW = true
+	$('#opponentMotionsW').prop('checked', true)
+	threatsW = true
+	$('#threatsW').prop('checked', true)
+	assailantsW = true
+	$('#assailantsW').prop('checked', true)
+	attacksW = false
+	$('#attacksW').prop('checked', false)
+	fightersW = false
+	$('#fightersW').prop('checked', false)
+	guardsW = true
+	$('#guardsW').prop('checked', true)
+	protectorsW = true
+	$('#protectorsW').prop('checked', true)
+	opponentGuardsW = false
+	$('#opponentGuardsW').prop('checked', false)
+	opponentProtectorsW = false
+	$('#opponentProtectorsW').prop('checked', false)
+	aimersW = false
+	$('#aimersW').prop('checked', false)
+	opponentAimersW = false
+	$('#opponentAimersW').prop('checked', false)
+
+	$('#moversW').prop('disabled', true)
+	$('#opponentMoversW').prop('disabled', false)
+	$('#assailantsW').prop('disabled', false)
+	$('#fightersW').prop('disabled', true)
+	$('#protectorsW').prop('disabled', false)
+	$('#opponentProtectorsW').prop('disabled', true)
+
+	movers = false
+	motions = false
+	opponentMovers = false
+	opponentMotions = true
+	attacks = false
+	fighters = false
+	threats = true
+	assailants = true
+	guards = true
+	protectors = true
+	opponentGuards = false
+	opponentProtectors = false
+	aimers = false
+	opponentAimers = false
+
+	localStorage.removeItem('motionsW')
+	localStorage.removeItem('moversW')
+	localStorage.setItem('opponentMotionsW', true)
+	localStorage.setItem('threatsW', true)
+	localStorage.setItem('assailantsW', true)
+	localStorage.setItem('guardsW', true)
+	localStorage.setItem('protectorsW', true)
+	localStorage.removeItem('opponentMoversW')
+	localStorage.removeItem('attacksW')
+	localStorage.removeItem('fightersW')
+	localStorage.removeItem('opponentGuardsW')
+	localStorage.removeItem('opponentProtectorsW')
+	localStorage.removeItem('aimersW')
+	localStorage.removeItem('opponentAimersW')
+
+	drawHighlights()
+})
+
+$('#defensiveStudyBBtn').on('click', function () {
+
+	moversB = false
+	$('#moversB').prop('checked', false)
+	motionsB = false
+	$('#motionsB').prop('checked', false)
+	opponentMoversB = false
+	$('#opponentMoversB').prop('checked', false)
+	opponentMotionsB = true
+	$('#opponentMotionsB').prop('checked', true)
+	threatsB = true
+	$('#threatsB').prop('checked', true)
+	assailantsB = true
+	$('#assailantsB').prop('checked', true)
+	attacksB = false
+	$('#attacksB').prop('checked', false)
+	fightersB = false
+	$('#fightersB').prop('checked', false)
+	guardsB = true
+	$('#guardsB').prop('checked', true)
+	protectorsB = true
+	$('#protectorsB').prop('checked', true)
+	opponentGuardsB = false
+	$('#opponentGuardsB').prop('checked', false)
+	opponentProtectorsB = false
+	$('#opponentProtectorsB').prop('checked', false)
+	aimersB = false
+	$('#aimersB').prop('checked', false)
+	opponentAimersB = false
+	$('#opponentAimersB').prop('checked', false)
+
+	$('#moversB').prop('disabled', true)
+	$('#opponentMoversB').prop('disabled', false)
+	$('#assailantsB').prop('disabled', false)
+	$('#fightersB').prop('disabled', true)
+	$('#protectorsB').prop('disabled', false)
+	$('#opponentProtectorsB').prop('disabled', true)
+
+	movers = false
+	motions = false
+	opponentMovers = false
+	opponentMotions = true
+	attacks = false
+	fighters = false
+	threats = true
+	assailants = true
+	guards = true
+	protectors = true
+	opponentGuards = false
+	opponentProtectors = false
+	aimers = false
+	opponentAimers = false
+
+	localStorage.removeItem('motionsB')
+	localStorage.removeItem('moversB')
+	localStorage.setItem('opponentMotionsB', true)
+	localStorage.setItem('threatsB', true)
+	localStorage.setItem('assailantsB', true)
+	localStorage.setItem('guardsB', true)
+	localStorage.setItem('protectorsB', true)
+	localStorage.removeItem('opponentMoversB')
+	localStorage.removeItem('attacksB')
+	localStorage.removeItem('fightersB')
+	localStorage.removeItem('opponentGuardsB')
+	localStorage.removeItem('opponentProtectorsB')
+	localStorage.removeItem('aimersB')
+	localStorage.removeItem('opponentAimersB')
+
+	drawHighlights()
+})
+
+$('#offensiveStudyWBtn').on('click', function () {
+
+	moversW = false
+	$('#moversW').prop('checked', false)
+	motionsW = true
+	$('#motionsW').prop('checked', true)
+	opponentMoversW = false
+	$('#opponentMoversW').prop('checked', false)
+	opponentMotionsW = false
+	$('#opponentMotionsW').prop('checked', false)
+	threatsW = false
+	$('#threatsW').prop('checked', false)
+	assailantsW = false
+	$('#assailantsW').prop('checked', false)
+	attacksW = true
+	$('#attacksW').prop('checked', true)
+	fightersW = true
+	$('#fightersW').prop('checked', true)
+	guardsW = false
+	$('#guardsW').prop('checked', false)
+	protectorsW = false
+	$('#protectorsW').prop('checked', false)
+	opponentGuardsW = true
+	$('#opponentGuardsW').prop('checked', true)
+	opponentProtectorsW = true
+	$('#opponentProtectorsW').prop('checked', true)
+	aimersW = false
+	$('#aimersW').prop('checked', false)
+	opponentAimersW = false
+	$('#opponentAimersW').prop('checked', false)
+
+	$('#moversW').prop('disabled', false)
+	$('#opponentMoversW').prop('disabled', true)
+	$('#assailantsW').prop('disabled', true)
+	$('#fightersW').prop('disabled', false)
+	$('#protectorsW').prop('disabled', true)
+	$('#opponentProtectorsW').prop('disabled', false)
+
+	movers = false
+	motions = true
+	opponentMovers = false
+	opponentMotions = false
+	attacks = true
+	fighters = true
+	threats = false
+	assailants = false
+	guards = false
+	protectors = false
+	opponentGuards = true
+	opponentProtectors = true
+	aimers = false
+	opponentAimers = false
+
+	localStorage.setItem('motionsW', true)
+	localStorage.removeItem('moversW')
+	localStorage.removeItem('opponentMotionsW')
+	localStorage.removeItem('opponentMoversW')
+	localStorage.removeItem('threatsW')
+	localStorage.removeItem('assailantsW')
+	localStorage.setItem('attacksW', true)
+	localStorage.setItem('fightersW', true)
+	localStorage.removeItem('guardsW')
+	localStorage.removeItem('protectorsW')
+	localStorage.setItem('opponentGuardsW', true)
+	localStorage.setItem('opponentProtectorsW', true)
+	localStorage.removeItem('aimersW')
+	localStorage.removeItem('opponentAimersW')
+
+	drawHighlights()
+})
+
+$('#offensiveStudyBBtn').on('click', function () {
+
+	moversB = false
+	$('#moversB').prop('checked', false)
+	motionsB = true
+	$('#motionsB').prop('checked', true)
+	opponentMoversB = false
+	$('#opponentMoversB').prop('checked', false)
+	opponentMotionsB = false
+	$('#opponentMotionsB').prop('checked', false)
+	threatsB = false
+	$('#threatsB').prop('checked', false)
+	assailantsB = false
+	$('#assailantsB').prop('checked', false)
+	attacksB = true
+	$('#attacksB').prop('checked', true)
+	fightersB = true
+	$('#fightersB').prop('checked', true)
+	guardsB = false
+	$('#guardsB').prop('checked', false)
+	protectorsB = false
+	$('#protectorsB').prop('checked', false)
+	opponentGuardsB = true
+	$('#opponentGuardsB').prop('checked', true)
+	opponentProtectorsB = true
+	$('#opponentProtectorsB').prop('checked', true)
+	aimersB = false
+	$('#aimersB').prop('checked', false)
+	opponentAimersB = false
+	$('#opponentAimersB').prop('checked', false)
+
+	$('#moversB').prop('disabled', false)
+	$('#opponentMoversB').prop('disabled', true)
+	$('#assailantsB').prop('disabled', true)
+	$('#fightersB').prop('disabled', false)
+	$('#protectorsB').prop('disabled', true)
+	$('#opponentProtectorsB').prop('disabled', false)
+
+	movers = false
+	motions = true
+	opponentMovers = false
+	opponentMotions = false
+	attacks = true
+	fighters = true
+	threats = false
+	assailants = false
+	guards = false
+	protectors = false
+	opponentGuards = true
+	opponentProtectors = true
+	aimers = false
+	opponentAimers = false
+
+	localStorage.setItem('motionsB', true)
+	localStorage.removeItem('moversB')
+	localStorage.removeItem('opponentMotionsB')
+	localStorage.removeItem('opponentMoversB')
+	localStorage.removeItem('threatsB')
+	localStorage.removeItem('assailantsB')
+	localStorage.setItem('attacksB', true)
+	localStorage.setItem('fightersB', true)
+	localStorage.removeItem('guardsB')
+	localStorage.removeItem('protectorsB')
+	localStorage.setItem('opponentGuardsB', true)
+	localStorage.setItem('opponentProtectorsB', true)
+	localStorage.removeItem('aimersB')
+	localStorage.removeItem('opponentAimersB')
+
+	drawHighlights()
+})
