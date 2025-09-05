@@ -557,7 +557,9 @@ function makeRandomMove () {
 	$warning.html('from: '+move.from+' to: '+move.to)
 
 	game.move(move.san)
+
 	updateMoveColor()
+
 	allMoves = game.moves({verbose: true})
 	allDefensives = game.moves({defensive: true, verbose: true})
 	allOpponentMoves = game.moves({opponent: true, verbose: true})
@@ -571,7 +573,7 @@ function makeRandomMove () {
 }
 
 
-// ---  STOCKFISH PLAY----------------------------------------------------------------
+// ---  STOCKFISH PLAY  --------------------------------------------------------------
 
 async function postChessApi(data = {}) {
 	const response = await fetch("https://chess-api.com/v1", {
@@ -600,48 +602,54 @@ function makeStockfishMove () {
 
 	// game over?
 	if (game.game_over()) return
-/*
-	postChessApi({ fen: game.fen(), maxThinkingTime: 100, depth: 18 }).then((data) => {
-		if (showTrace) console.log('API response')
-		if (showTrace) console.log(data)
-		$warning.html('from: '+data.from+' to: '+data.to)
 
-		game.move(data.san)
-		updateMoveColor()
-		allMoves = game.moves({verbose: true})
-		allDefensives = game.moves({defensive: true, verbose: true})
-		allOpponentMoves = game.moves({opponent: true, verbose: true})
-		allOpponentDefensives = game.moves({opponent: true, defensive: true, verbose: true})
+	if (false) { // comment chess.js lign 1070
+		postChessApi({ fen: game.fen(), maxThinkingTime: 100, depth: 18 }).then((data) => {
+			if (showTrace) console.log('API response')
+			if (showTrace) console.log(data)
 
-		updateAimers()
+			$warning.html('from: '+data.from+' to: '+data.to)
 
-		// display extra move after move
-		board.position(game.fen())
-		updateCheckSquare()
-	})
-*/
-	getStockfishOnline("?fen="+encodeURI(game.fen())+"&depth=15").then((data) => {
-		if (showTrace) console.log('API response')
-		if (showTrace) console.log(data)
+			game.move(data.san)
 
-		const move = data.bestmove.substring(
-			data.bestmove.indexOf("bestmove") + 1,
-			data.bestmove.indexOf("ponder")
-		).trim();
-		game.move(move, { sloppy: true })
+			updateMoveColor()
 
-		updateMoveColor()
-		allMoves = game.moves({verbose: true})
-		allDefensives = game.moves({defensive: true, verbose: true})
-		allOpponentMoves = game.moves({opponent: true, verbose: true})
-		allOpponentDefensives = game.moves({opponent: true, defensive: true, verbose: true})
+			allMoves = game.moves({verbose: true})
+			allDefensives = game.moves({defensive: true, verbose: true})
+			allOpponentMoves = game.moves({opponent: true, verbose: true})
+			allOpponentDefensives = game.moves({opponent: true, defensive: true, verbose: true})
 
-		updateAimers()
+			updateAimers()
 
-		// display extra move after move
-		board.position(game.fen())
-		updateCheckSquare()
-	})
+			// display extra move after move
+			board.position(game.fen())
+			updateCheckSquare()
+		})
+	}
+	if (true) {
+		getStockfishOnline("?fen="+encodeURI(game.fen())+"&depth=15").then((data) => {
+			if (showTrace) console.log('API response')
+			if (showTrace) console.log(data)
+			const move = data.bestmove.split(" ")[1].trim();
+
+			$warning.html('from: '+move.slice(0, 2)+' to: '+move.slice(2, 4))
+
+			game.move(move, { sloppy: true })
+
+			updateMoveColor()
+
+			allMoves = game.moves({verbose: true})
+			allDefensives = game.moves({defensive: true, verbose: true})
+			allOpponentMoves = game.moves({opponent: true, verbose: true})
+			allOpponentDefensives = game.moves({opponent: true, defensive: true, verbose: true})
+
+			updateAimers()
+
+			// display extra move after move
+			board.position(game.fen())
+			updateCheckSquare()
+		})
+	}
 }
 
 function onMoveEnd (newP, oldP) {
