@@ -603,7 +603,7 @@ function makeStockfishMove () {
 	// game over?
 	if (game.game_over()) return
 
-	if (false) { // comment chess.js lign 1070
+	if (false) { // uncomment chess.js lign 1070
 		postChessApi({ fen: game.fen(), maxThinkingTime: 100, depth: 18 }).then((data) => {
 			if (showTrace) console.log('API response')
 			if (showTrace) console.log(data)
