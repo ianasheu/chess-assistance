@@ -11,7 +11,7 @@ var gameStarted = true
 var autoPlay = false
 var stopPlay = false
 
-var game = new Chess()
+var game = (typeof Chess !== 'undefined' ? new Chess() : null)
 var moveColor = 'white'
 var allMoves = []
 var allDefensives = []
@@ -32,7 +32,7 @@ var config = {
 	onMoveEnd: onMoveEnd
 }
 
-var board = new ChessBoard('boardDiv', config)
+var board = (typeof ChessBoard !== 'undefined' ? new ChessBoard('boardDiv', config) : null)
 var boardView = 'white'
 var piecesView = 'standard'
 var checkSquare = null
@@ -66,6 +66,7 @@ var bSquareTo = null
 // ---  SQUARE DISPLAY  --------------------------------------------------------------
 
 function drawHighlights () {
+	if (!board) return
 
 	if (wSquareFrom !== null) {
 //		highlightLastMove(wSquareFrom, wSquareTo, 'white')
@@ -256,6 +257,7 @@ function removeHighlightAttacks () {
 		.removeClass('highlight-attack-guard-ws')
 		.removeClass('highlight-attack-guard-bs')
 }
+
 function highlightAttack (square) {
 	let $square = $board.find('.square-' + square)
 	if (opponentGuards && getOpponentProtectorsGuardPositions(square).length>0) {
@@ -460,12 +462,12 @@ function onDragStart (source, piece, position, orientation) {
 		console.log('PLAY> onDragStart: '+piece+', '+source)
 	}
 	$warning.html('from: '+source)
-	
+
 	if (!gameStarted) return
 
 	// game over?
-	if (game.game_over()) return false
-	
+	if (!game || game.game_over()) return false
+
 	// only pick up pieces for the side to move
 	if ((game.turn() === 'w' && piece.search(/^b/) !== -1) || (game.turn() === 'b' && piece.search(/^w/) !== -1)) {
 		$warning.html('Wrong color')
@@ -511,7 +513,7 @@ function onDrop (source, target, piece, newP, oldP, orientation) {
 
 function onSnapbackEnd (piece, source, position, orientation) {
 	if (showTrace) console.log('PLAY> onSnapbackEnd: '+piece+', '+source)
-	
+
 	if (!gameStarted) return
 
 	$warning.html('Illegal move')
@@ -874,6 +876,8 @@ function getOpponentProtectorsGuardPositions (square) {
 }
 
 function updateAimers() {
+	if (!board) return
+
 	function scanAimers(color) {
 		var cols = 'abcdefgh'
 		var rows = '12345678'
@@ -1135,7 +1139,7 @@ $('#loadFenBtn').on('click', function () {
 	loadFen = $('#loadFen').val()
 	$('#loadFen').val('')
 	if (gameStarted) {
-		var evalFen = game.validate_fen(loadFen)
+		var evalFen = (game ? game.validate_fen(loadFen) : {valid: false, error: 'game not started'})
 		if (evalFen.valid) {
 			startPlay()
 		} else {
@@ -1180,26 +1184,28 @@ function startPlay () {
 
 // ===================================================================================
 
-if (gameStarted) {
-	allMoves = game.moves({verbose: true})
-	allDefensives = game.moves({defensive: true, verbose: true})
-	allOpponentMoves = game.moves({opponent: true, verbose: true})
-	allOpponentDefensives = game.moves({opponent: true, defensive: true, verbose: true})
+if (game) {
+	$('#notation').show()
+	if (gameStarted) {
+		allMoves = game.moves({verbose: true})
+		allDefensives = game.moves({defensive: true, verbose: true})
+		allOpponentMoves = game.moves({opponent: true, verbose: true})
+		allOpponentDefensives = game.moves({opponent: true, defensive: true, verbose: true})
 
-	updateAimers()
+		updateAimers()
 
-	$('#play').show()
-	$('#edit').hide()
-	setAssistanceParams()
-	drawHighlights()
-} else {
-	config.sparePieces = true
-	board.drawSparePieces(config.sparePieces)
-	$('#play').hide()
-	$('#edit').show()
+		$('#play').show()
+		$('#edit').hide()
+		setAssistanceParams()
+		drawHighlights()
+	} else {
+		config.sparePieces = true
+		board.drawSparePieces(config.sparePieces)
+		$('#play').hide()
+		$('#edit').show()
+	}
+	updateStatus()
 }
-updateStatus()
-
 
 if (false) {
 	$warning.html(('ontouchstart' in document.documentElement?'You are playing on smartphone':'You are playing on computer'))
@@ -1210,16 +1216,14 @@ if (false) {
 
 
 // BACKLOG:
-// highlight last moves with an arrow
+// highlight last moves with an arrow (or something else)
 //     reprises sur trace+warning et warning dans displayStatus
 // update highlight last move after undo
 // highlight checkmate in one move
 // highlight pinned piece
-//>responsive : mobile font size increase + scroll screen
-// improve highlight for En passant?
+//>responsive : mobile font size increase + scroll screen + board full width
+// improve highlight color for En passant with guards
 // draw highlight in move order?
-// stockfish play button
-//>defensive study / offensive study
 
 // double check info ?
 // fix fen in edit mode when drop offboard (play/chessboard)

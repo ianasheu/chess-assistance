@@ -58,7 +58,7 @@
   CSS['blackAimers'] = 'black-aimers-0fa48'
   CSS['leftbottom'] = 'leftbottom-87a1e'
   CSS['righttop'] = 'righttop-cb379'
-  
+
 
   // ---------------------------------------------------------------------------
   // Misc Util Functions
@@ -1182,7 +1182,7 @@
     function displayAimers(whiteAimers, blackAimers) {
       config.showWhiteAimers = whiteAimers
       config.showBlackAimers = blackAimers
-      
+
       if (config.showWhiteAimers) {
         $whiteAimers.show()
       } else {

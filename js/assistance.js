@@ -515,7 +515,7 @@ $('#clearAllAssistanceBtn').on('click', function () {
 	$('#aimersB').prop('checked', false)
 	opponentAimersB = false
 	$('#opponentAimersB').prop('checked', false)
-	
+
 	$('#moversW').prop('disabled', true)
 	$('#moversB').prop('disabled', true)
 	$('#opponentMoversW').prop('disabled', true)
@@ -543,7 +543,7 @@ $('#clearAllAssistanceBtn').on('click', function () {
 	opponentProtectors = false
 	aimers = false
 	opponentAimers = false
-	
+
 	localStorage.clear()
 
 	drawHighlights()

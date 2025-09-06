@@ -1,7 +1,13 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Chess Assistance">
+	<meta name="author" content="contact@ianasheu.com">
+	<meta name="robots" content="noindex, nofollow, noarchive, noimageindex, notranslate">
+	<meta http-equiv="Content-Language" content="en">
+	<meta name="google" content="notranslate">
 	<title>Chess Assistance</title>
 	<link rel="stylesheet" href="./css/chessboard.css">
 	<link rel="stylesheet" href="./css/styles.css">
@@ -14,49 +20,51 @@
 	<div class="center-div">
 		<div id="boardDiv" class="board"></div>
 		<div class="infos">
-			<br />
 			<div>
-				<div><span id="warning" style="color:red"><br></span></div>
+				<br />
+				<div><span id="warning"><br></span></div>
 				<div><span id="status"></span></div>
 			</div>
-			<br />
 			<div>
+				<br />
 				<span id="play" hidden>
-					<button id="flipBoardBtn">Flip board</button>
-					<button id="flipPiecesdBtn">Flip pieces</button>
-					<!-- <button id="randomPlayBtn">Random</button> -->
-					<button id="stockfishPlayBtn">Stockfish</button>
-					<button id="undoPlayBtn">Undo</button>
-					<button id="autoPlayBtn">Auto</button>
-					<button id="stopPlayBtn" hidden>Stop</button>
-					<button id="restartBtn">Restart</button>
-					<button id="editBtn">Edit Game</button>
+					<button type="button" id="flipBoardBtn">Flip board</button>
+					<button type="button" id="flipPiecesdBtn">Flip pieces</button>
+					<!-- <button type="button" id="randomPlayBtn">Random</button> -->
+					<button type="button" id="stockfishPlayBtn">Stockfish</button>
+					<button type="button" id="undoPlayBtn">Undo</button>
+					<button type="button" id="autoPlayBtn">Auto</button>
+					<button type="button" id="stopPlayBtn" hidden>Stop</button>
+					<button type="button" id="restartBtn">Restart</button>
+					<button type="button" id="editBtn">Edit Game</button>
 				</span>
 				<span id="edit" hidden>
-					<button id="clearBtn">Clear</button>
-					<button id="initBtn">Init</button>
-					<button id="startPlayBtn">Play Game</button>
-					<label for="loadFen"><b>Add end FEN : </b></label><input id="endFen" type="text" value="w KQkq - 0 1">
+					<button type="button" id="clearBtn">Clear</button>
+					<button type="button" id="initBtn">Init</button>
+					<button type="button" id="startPlayBtn">Play Game</button>
+					<label for="endFen"><b>Add end FEN : </b></label><input id="endFen" type="text" value="w KQkq - 0 1">
 				</span>
 			</div>
-			<br />
-			<div>
-				<div><span id="pgn"></span></div>	
-			</div>
-			<br />
-			<div>
-				<div><b>Show FEN : </b><span id="showFen"></span></div>
-				<div><label for="loadFen"><b>Load FEN : </b></label><input id="loadFen" type="text"><button id="loadFenBtn">Load</button></div>
+			<div id="notation" hidden>
+				<div>
+					<br />
+					<div><span id="pgn"></span></div>
+				</div>
+				<div>
+					<br />
+					<div><b>Show FEN : </b><span id="showFen"></span></div>
+					<div><label for="loadFen"><b>Load FEN : </b></label><input id="loadFen" type="text"><button id="loadFenBtn">Load</button></div>
+				</div>
 			</div>
 			<div id="assistance">
 				<br />
 				<div id="whiteAssistance" hidden>
 					<b>White assistance : </b><br />
 					<br />
-					<button id="clearAssistanceWBtn">Clear</button>
-					<button id="defensiveStudyWBtn">Defensive</button>
-					<button id="offensiveStudyWBtn">Offensive</button>
-					<button id="fullAssistanceWBtn">Full</button>
+					<button type="button" id="clearAssistanceWBtn">Clear</button>
+					<button type="button" id="defensiveStudyWBtn">Defensive</button>
+					<button type="button" id="offensiveStudyWBtn">Offensive</button>
+					<button type="button" id="fullAssistanceWBtn">Full</button>
 					<br />
 					<span class="group"><input type="checkbox" id="motionsW"/><label for="motionsW">motions</label></span>
 					<span class="group"><input type="checkbox" id="moversW" disabled/><label for="moversW">movers</label></span>
@@ -79,10 +87,10 @@
 				<div id="blackAssistance" hidden>
 					<b>Black assistance : </b><br />
 					<br />
-					<button id="clearAssistanceBBtn">Clear</button>
-					<button id="defensiveStudyBBtn">Defensive</button>
-					<button id="offensiveStudyBBtn">Offensive</button>
-					<button id="fullAssistanceBBtn">Full</button>
+					<button type="button" id="clearAssistanceBBtn">Clear</button>
+					<button type="button" id="defensiveStudyBBtn">Defensive</button>
+					<button type="button" id="offensiveStudyBBtn">Offensive</button>
+					<button type="button" id="fullAssistanceBBtn">Full</button>
 					<br />
 					<span class="group"><input type="checkbox" id="motionsB"/><label for="motionsB">motions</label></span>
 					<span class="group"><input type="checkbox" id="moversB" disabled/><label for="moversB">movers</label></span>
