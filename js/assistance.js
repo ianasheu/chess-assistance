@@ -441,10 +441,10 @@ $('#opponentAimersB').on('click', function () {
 
 // ---  INITIAL START VALUES  -----------------------------------------------
 
-var movers = moversW
 var motions = motionsW
-var opponentMovers = opponentMoversW
+var movers = moversW
 var opponentMotions = opponentMotionsW
+var opponentMovers = opponentMoversW
 var attacks = attacksW
 var fighters = fightersW
 var threats = threatsW
@@ -457,110 +457,18 @@ var aimers = aimersW
 var opponentAimers = opponentAimersW
 
 // Event
-$('#clearAllAssistanceBtn').on('click', function () {
-
-	moversW = false
-	$('#moversW').prop('checked', false)
-	motionsW = false
-	$('#motionsW').prop('checked', false)
-	moversB = false
-	$('#moversB').prop('checked', false)
-	motionsB = false
-	$('#motionsB').prop('checked', false)
-	opponentMoversW = false
-	$('#opponentMoversW').prop('checked', false)
-	opponentMotionsW = false
-	$('#opponentMotionsW').prop('checked', false)
-	opponentMoversB = false
-	$('#opponentMoversB').prop('checked', false)
-	opponentMotionsB = false
-	$('#opponentMotionsB').prop('checked', false)
-	threatsW = false
-	$('#threatsW').prop('checked', false)
-	assailantsW = false
-	$('#assailantsW').prop('checked', false)
-	threatsB = false
-	$('#threatsB').prop('checked', false)
-	assailantsB = false
-	$('#assailantsB').prop('checked', false)
-	attacksW = false
-	$('#attacksW').prop('checked', false)
-	fightersW = false
-	$('#fightersW').prop('checked', false)
-	attacksB = false
-	$('#attacksB').prop('checked', false)
-	fightersB = false
-	$('#fightersB').prop('checked', false)
-	guardsW = false
-	$('#guardsW').prop('checked', false)
-	protectorsW = false
-	$('#protectorsW').prop('checked', false)
-	guardsB = false
-	$('#guardsB').prop('checked', false)
-	protectorsB = false
-	$('#protectorsB').prop('checked', false)
-	opponentGuardsW = false
-	$('#opponentGuardsW').prop('checked', false)
-	opponentProtectorsW = false
-	$('#opponentProtectorsW').prop('checked', false)
-	opponentGuardsB = false
-	$('#opponentGuardsB').prop('checked', false)
-	opponentProtectorsB = false
-	$('#opponentProtectorsB').prop('checked', false)
-	aimersW = false
-	$('#aimersW').prop('checked', false)
-	opponentAimersW = false
-	$('#opponentAimersW').prop('checked', false)
-	aimersB = false
-	$('#aimersB').prop('checked', false)
-	opponentAimersB = false
-	$('#opponentAimersB').prop('checked', false)
-
-	$('#moversW').prop('disabled', true)
-	$('#moversB').prop('disabled', true)
-	$('#opponentMoversW').prop('disabled', true)
-	$('#opponentMoversB').prop('disabled', true)
-	$('#assailantsW').prop('disabled', true)
-	$('#assailantsB').prop('disabled', true)
-	$('#fightersW').prop('disabled', true)
-	$('#fightersB').prop('disabled', true)
-	$('#protectorsW').prop('disabled', true)
-	$('#protectorsB').prop('disabled', true)
-	$('#opponentProtectorsW').prop('disabled', true)
-	$('#opponentProtectorsB').prop('disabled', true)
-
-	movers = false
-	motions = false
-	opponentMovers = false
-	opponentMotions = false
-	attacks = false
-	fighters = false
-	threats = false
-	assailants = false
-	guards = false
-	protectors = false
-	opponentGuards = false
-	opponentProtectors = false
-	aimers = false
-	opponentAimers = false
-
-	localStorage.clear()
-
-	drawHighlights()
-})
-
 $('#clearAssistanceWBtn').on('click', function () {
 
-	moversW = false
-	$('#moversW').prop('checked', false)
 	motionsW = false
 	$('#motionsW').prop('checked', false)
+	moversW = false
+	$('#moversW').prop('checked', false)
 	opponentMoversW = false
 	$('#opponentMoversW').prop('checked', false)
-	opponentMotionsW = false
-	$('#opponentMotionsW').prop('checked', false)
 	threatsW = false
 	$('#threatsW').prop('checked', false)
+	opponentMotionsW = false
+	$('#opponentMotionsW').prop('checked', false)
 	assailantsW = false
 	$('#assailantsW').prop('checked', false)
 	attacksW = false
@@ -587,10 +495,10 @@ $('#clearAssistanceWBtn').on('click', function () {
 	$('#protectorsW').prop('disabled', true)
 	$('#opponentProtectorsW').prop('disabled', true)
 
-	movers = false
 	motions = false
-	opponentMovers = false
+	movers = false
 	opponentMotions = false
+	opponentMovers = false
 	attacks = false
 	fighters = false
 	threats = false
@@ -622,14 +530,14 @@ $('#clearAssistanceWBtn').on('click', function () {
 
 $('#clearAssistanceBBtn').on('click', function () {
 
-	moversB = false
-	$('#moversB').prop('checked', false)
 	motionsB = false
 	$('#motionsB').prop('checked', false)
-	opponentMoversB = false
-	$('#opponentMoversB').prop('checked', false)
+	moversB = false
+	$('#moversB').prop('checked', false)
 	opponentMotionsB = false
 	$('#opponentMotionsB').prop('checked', false)
+	opponentMoversB = false
+	$('#opponentMoversB').prop('checked', false)
 	threatsB = false
 	$('#threatsB').prop('checked', false)
 	assailantsB = false
@@ -658,10 +566,10 @@ $('#clearAssistanceBBtn').on('click', function () {
 	$('#protectorsB').prop('disabled', true)
 	$('#opponentProtectorsB').prop('disabled', true)
 
-	movers = false
 	motions = false
-	opponentMovers = false
+	movers = false
 	opponentMotions = false
+	opponentMovers = false
 	attacks = false
 	fighters = false
 	threats = false
@@ -693,14 +601,14 @@ $('#clearAssistanceBBtn').on('click', function () {
 
 $('#fullAssistanceWBtn').on('click', function () {
 
-	moversW = true
-	$('#moversW').prop('checked', true)
 	motionsW = true
 	$('#motionsW').prop('checked', true)
-	opponentMoversW = true
-	$('#opponentMoversW').prop('checked', true)
+	moversW = true
+	$('#moversW').prop('checked', true)
 	opponentMotionsW = true
 	$('#opponentMotionsW').prop('checked', true)
+	opponentMoversW = true
+	$('#opponentMoversW').prop('checked', true)
 	threatsW = true
 	$('#threatsW').prop('checked', true)
 	assailantsW = true
@@ -729,10 +637,10 @@ $('#fullAssistanceWBtn').on('click', function () {
 	$('#protectorsW').prop('disabled', false)
 	$('#opponentProtectorsW').prop('disabled', false)
 
-	movers = true
 	motions = true
-	opponentMovers = true
+	movers = true
 	opponentMotions = true
+	opponentMovers = true
 	attacks = true
 	fighters = true
 	threats = true
@@ -764,14 +672,14 @@ $('#fullAssistanceWBtn').on('click', function () {
 
 $('#fullAssistanceBBtn').on('click', function () {
 
-	moversB = true
-	$('#moversB').prop('checked', true)
 	motionsB = true
 	$('#motionsB').prop('checked', true)
-	opponentMoversB = true
-	$('#opponentMoversB').prop('checked', true)
+	moversB = true
+	$('#moversB').prop('checked', true)
 	opponentMotionsB = true
 	$('#opponentMotionsB').prop('checked', true)
+	opponentMoversB = true
+	$('#opponentMoversB').prop('checked', true)
 	threatsB = true
 	$('#threatsB').prop('checked', true)
 	assailantsB = true
@@ -800,10 +708,10 @@ $('#fullAssistanceBBtn').on('click', function () {
 	$('#protectorsB').prop('disabled', false)
 	$('#opponentProtectorsB').prop('disabled', false)
 
-	movers = true
 	motions = true
-	opponentMovers = true
+	movers = true
 	opponentMotions = true
+	opponentMovers = true
 	attacks = true
 	fighters = true
 	threats = true
@@ -835,14 +743,14 @@ $('#fullAssistanceBBtn').on('click', function () {
 
 $('#defensiveStudyWBtn').on('click', function () {
 
-	moversW = false
-	$('#moversW').prop('checked', false)
 	motionsW = false
 	$('#motionsW').prop('checked', false)
-	opponentMoversW = false
-	$('#opponentMoversW').prop('checked', false)
+	moversW = false
+	$('#moversW').prop('checked', false)
 	opponentMotionsW = true
 	$('#opponentMotionsW').prop('checked', true)
+	opponentMoversW = false
+	$('#opponentMoversW').prop('checked', false)
 	threatsW = true
 	$('#threatsW').prop('checked', true)
 	assailantsW = true
@@ -871,10 +779,10 @@ $('#defensiveStudyWBtn').on('click', function () {
 	$('#protectorsW').prop('disabled', false)
 	$('#opponentProtectorsW').prop('disabled', true)
 
-	movers = false
 	motions = false
-	opponentMovers = false
+	movers = false
 	opponentMotions = true
+	opponentMovers = false
 	attacks = false
 	fighters = false
 	threats = true
@@ -906,14 +814,14 @@ $('#defensiveStudyWBtn').on('click', function () {
 
 $('#defensiveStudyBBtn').on('click', function () {
 
-	moversB = false
-	$('#moversB').prop('checked', false)
 	motionsB = false
 	$('#motionsB').prop('checked', false)
-	opponentMoversB = false
-	$('#opponentMoversB').prop('checked', false)
+	moversB = false
+	$('#moversB').prop('checked', false)
 	opponentMotionsB = true
 	$('#opponentMotionsB').prop('checked', true)
+	opponentMoversB = false
+	$('#opponentMoversB').prop('checked', false)
 	threatsB = true
 	$('#threatsB').prop('checked', true)
 	assailantsB = true
@@ -942,10 +850,10 @@ $('#defensiveStudyBBtn').on('click', function () {
 	$('#protectorsB').prop('disabled', false)
 	$('#opponentProtectorsB').prop('disabled', true)
 
-	movers = false
 	motions = false
-	opponentMovers = false
+	movers = false
 	opponentMotions = true
+	opponentMovers = false
 	attacks = false
 	fighters = false
 	threats = true
@@ -977,14 +885,14 @@ $('#defensiveStudyBBtn').on('click', function () {
 
 $('#offensiveStudyWBtn').on('click', function () {
 
-	moversW = false
-	$('#moversW').prop('checked', false)
 	motionsW = true
 	$('#motionsW').prop('checked', true)
-	opponentMoversW = false
-	$('#opponentMoversW').prop('checked', false)
+	moversW = false
+	$('#moversW').prop('checked', false)
 	opponentMotionsW = false
 	$('#opponentMotionsW').prop('checked', false)
+	opponentMoversW = false
+	$('#opponentMoversW').prop('checked', false)
 	threatsW = false
 	$('#threatsW').prop('checked', false)
 	assailantsW = false
@@ -1013,8 +921,8 @@ $('#offensiveStudyWBtn').on('click', function () {
 	$('#protectorsW').prop('disabled', true)
 	$('#opponentProtectorsW').prop('disabled', false)
 
-	movers = false
 	motions = true
+	movers = false
 	opponentMovers = false
 	opponentMotions = false
 	attacks = true
@@ -1048,14 +956,14 @@ $('#offensiveStudyWBtn').on('click', function () {
 
 $('#offensiveStudyBBtn').on('click', function () {
 
-	moversB = false
-	$('#moversB').prop('checked', false)
 	motionsB = true
 	$('#motionsB').prop('checked', true)
-	opponentMoversB = false
-	$('#opponentMoversB').prop('checked', false)
+	moversB = false
+	$('#moversB').prop('checked', false)
 	opponentMotionsB = false
 	$('#opponentMotionsB').prop('checked', false)
+	opponentMoversB = false
+	$('#opponentMoversB').prop('checked', false)
 	threatsB = false
 	$('#threatsB').prop('checked', false)
 	assailantsB = false
@@ -1084,10 +992,10 @@ $('#offensiveStudyBBtn').on('click', function () {
 	$('#protectorsB').prop('disabled', true)
 	$('#opponentProtectorsB').prop('disabled', false)
 
-	movers = false
 	motions = true
-	opponentMovers = false
+	movers = false
 	opponentMotions = false
+	opponentMovers = false
 	attacks = true
 	fighters = true
 	threats = false

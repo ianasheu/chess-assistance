@@ -4,7 +4,7 @@
 
 'use strict'
 
-var showTrace = true
+var showTrace = false
 var showTraceData = false
 
 var gameStarted = true
@@ -32,7 +32,7 @@ var config = {
 	onMoveEnd: onMoveEnd
 }
 
-var board = (typeof ChessBoard !== 'undefined' ? new ChessBoard('boardDiv', config) : null)
+var board = (typeof ChessBoard !== 'undefined' ? new ChessBoard('board', config) : null)
 var boardView = 'white'
 var piecesView = 'standard'
 var checkSquare = null
@@ -44,7 +44,7 @@ var defaultEndFen = 'w KQkq - 0 1'
 var emptyFen = '8/8/8/8/8/8/8/8'
 var emptyEndFen = 'w - - 0 1'
 
-var $board = $('#boardDiv')
+var $board = $('#board')
 var $warning = $('#warning')
 var $status = $('#status')
 var $pgn = $('#pgn')
@@ -55,25 +55,11 @@ var squareClass = 'square-55d63'
 var whiteSquareClass = 'white-1e1d7'
 var blackSquareClass = 'black-3c85d'
 
-// deprecated
-var colorToHighlight = null
-var wSquareFrom = null
-var wSquareTo = null
-var bSquareFrom = null
-var bSquareTo = null
-
 
 // ---  SQUARE DISPLAY  --------------------------------------------------------------
 
 function drawHighlights () {
 	if (!board) return
-
-	if (wSquareFrom !== null) {
-//		highlightLastMove(wSquareFrom, wSquareTo, 'white')
-	}
-	if (bSquareFrom !== null) {
-//		highlightLastMove(bSquareFrom, bSquareTo, 'black')
-	}
 
 	removeHighlightMovers('white')
 	removeHighlightMovers('black')
@@ -130,34 +116,6 @@ function deleteHighlights () {
 	removeHighlightThreats()
 	deleteAimers()
 	removeHighlightCheck()
-}
-
-// deprecated
-function removeHighlightLastMoves (color) {
-	$board.find('.' + squareClass)
-		.removeClass('highlight-' + color)
-	if (color === 'white') {
-		wSquareFrom = null
-		wSquareTo = null
-	} else {
-		bSquareFrom = null
-		bSquareTo = null
-	}
-}
-
-// deprecated
-function highlightLastMove (from, to, color) {
-	if (color === 'white') {
-		wSquareFrom = from
-		wSquareTo = to
-	} else {
-		bSquareFrom = from
-		bSquareTo = to
-	}
-	$board.find('.square-' + from)
-		.addClass('highlight-' + color)
-	$board.find('.square-' + to)
-		.addClass('highlight-' + color)
 }
 
 function removeMotionsSquares () {
@@ -1217,7 +1175,6 @@ if (false) {
 
 // BACKLOG:
 // highlight last moves with an arrow (or something else)
-//     reprises sur trace+warning et warning dans displayStatus
 // update highlight last move after undo
 // highlight checkmate in one move
 // highlight pinned piece

@@ -17,9 +17,11 @@
 </head>
 
 <body>
-	<div class="center-div">
-		<div id="boardDiv" class="board"></div>
-		<div class="infos">
+	<div class="centerDiv">
+		<div id="board" class="boardDiv"></div>
+	</div>
+	<div class="centerDiv">
+		<div class="infosDiv">
 			<div>
 				<br />
 				<div><span id="warning"><br></span></div>
@@ -42,7 +44,7 @@
 					<button type="button" id="clearBtn">Clear</button>
 					<button type="button" id="initBtn">Init</button>
 					<button type="button" id="startPlayBtn">Play Game</button>
-					<label for="endFen"><b>Add end FEN : </b></label><input id="endFen" type="text" value="w KQkq - 0 1">
+					<label for="endFen"><b>Add&nbsp;end&nbsp;FEN&nbsp;:&nbsp;</b></label><input id="endFen" type="text" value="w KQkq - 0 1">
 				</span>
 			</div>
 			<div id="notation" hidden>
@@ -112,8 +114,8 @@
 				</div>
 			</div>
 		</div>
-		<script src="./js/assistance.js"></script>
-		<script src="./js/play.js"></script>
 	</div>
+	<script src="./js/assistance.js"></script>
+	<script src="./js/play.js"></script>
 </body>
 </html>
